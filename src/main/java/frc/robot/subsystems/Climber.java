@@ -1,29 +1,39 @@
 package frc.robot.subsystems;
 
+import com.ctre.phoenix6.CANBus;
+import edu.wpi.first.wpilibj.DigitalInput;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import frc.robot.RobotMap;
 import spikeslib.control.ClosedLoopSettings;
+import spikeslib.motors.TalonFXWrapper;
 import spikeslib.motors.unified.ControlType;
-
-import java.net.PortUnreachableException;
 
 public class Climber extends SubsystemBase {
 
     public enum switchLimits {
         RIGHT_TOP, LEFT_TOP, RIGHT_BOTTOM, LEFT_BOTTOM
     }
-    private final RightTelescopicArm rightArm;
-    private final LeftTelescopicArm leftArm;
+
+    private final TelescopicArm rightArm;
+    private final TelescopicArm leftArm;
 
     private static Climber instance;
 
     public static Climber getInstance() {
         if (instance == null) {
-            instance = new Climber(RightTelescopicArm.getInstance(), LeftTelescopicArm.getInstance());
+            instance = new Climber(
+                    new TelescopicArm("right arm", new TalonFXWrapper(RobotMap.CAN.RIGHT_TELESCOPIC_ARM_MOTOR_ID, new CANBus("")),
+                            new DigitalInput(RobotMap.CAN.RIGHT_TELESCOPIC_ARM_TOP_SWITCH_LIMIT_ID),
+                            new DigitalInput(RobotMap.CAN.RIGHT_TELESCOPIC_ARM_BOTTOM_SWITCH_LIMIT_ID)),
+                    new TelescopicArm("left arm", new TalonFXWrapper(RobotMap.CAN.LEFT_TELESCOPIC_ARM_MOTOR_ID, new CANBus("")),
+                            new DigitalInput(RobotMap.CAN.LEFT_TELESCOPIC_ARM_TOP_SWITCH_LIMIT_ID),
+                            new DigitalInput(RobotMap.CAN.LEFT_TELESCOPIC_ARM_BOTTOM_SWITCH_LIMIT_ID))
+            );
         }
         return instance;
     }
 
-    private Climber(RightTelescopicArm rightArm, LeftTelescopicArm leftArm) {
+    private Climber(TelescopicArm rightArm, TelescopicArm leftArm) {
         this.leftArm = leftArm;
         this.rightArm = rightArm;
     }
