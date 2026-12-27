@@ -6,6 +6,7 @@ import frc.robot.subsystems.Climber;
 public class SetClimberUp extends Command {
 
     private final Climber climber;
+    private final double speed = 0.5;
 
     public SetClimberUp(Climber climber) {
         this.climber = climber;
@@ -13,12 +14,21 @@ public class SetClimberUp extends Command {
 
     @Override
     public void execute() {
-        climber.set(1.0, 1.0);
+        climber.set(isRightFinished() ? 0.0 : speed, isLeftFinished() ? 0.0 : speed);
+    }
+
+
+    private boolean isLeftFinished() {
+        return climber.getSwitchLimit(Climber.switchLimits.LEFT_TOP);
+    }
+
+    private boolean isRightFinished() {
+        return climber.getSwitchLimit(Climber.switchLimits.RIGHT_TOP);
     }
 
     @Override
     public boolean isFinished() {
-        return climber.getSwitchLimit(Climber.switchLimits.LEFT_TOP) && climber.getSwitchLimit(Climber.switchLimits.RIGHT_TOP);
+        return isLeftFinished() && isRightFinished();
     }
 
     @Override

@@ -6,15 +6,23 @@ package frc.robot;
 
 import edu.wpi.first.wpilibj.TimedRobot;
 import edu.wpi.first.wpilibj2.command.CommandScheduler;
+import frc.robot.commands.SetClimberDown;
+import frc.robot.commands.SetClimberUp;
+import frc.robot.subsystems.Climber;
+import spikeslib.dashboard.RootNamespace;
 
 public class Robot extends TimedRobot {
 
-    public Robot() {
+    private final RootNamespace namespace = new RootNamespace("robot");
 
+    public Robot() {
+        namespace.publishCommand("climber up", new SetClimberUp(Climber.getInstance()));
+        namespace.publishCommand("climber down", new SetClimberDown());
     }
 
     @Override
     public void robotPeriodic() {
+        namespace.update();
         CommandScheduler.getInstance().run();
     }
 
