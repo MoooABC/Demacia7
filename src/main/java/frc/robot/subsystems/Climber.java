@@ -14,23 +14,37 @@ public class Climber extends SubsystemBase {
         RIGHT_TOP, LEFT_TOP, RIGHT_BOTTOM, LEFT_BOTTOM
     }
 
-    private final TelescopicArm rightArm;
-    private final TelescopicArm leftArm;
+    private static TelescopicArm rightArm;
+    private static TelescopicArm leftArm;
 
     private static Climber instance;
 
     public static Climber getInstance() {
         if (instance == null) {
-            instance = new Climber(
-                    new TelescopicArm("right arm", new TalonFXWrapper(RobotMap.CAN.RIGHT_TELESCOPIC_ARM_MOTOR_ID, new CANBus("")),
-                            new DigitalInput(RobotMap.CAN.RIGHT_TELESCOPIC_ARM_TOP_SWITCH_LIMIT_ID),
-                            new DigitalInput(RobotMap.CAN.RIGHT_TELESCOPIC_ARM_BOTTOM_SWITCH_LIMIT_ID)),
-                    new TelescopicArm("left arm", new TalonFXWrapper(RobotMap.CAN.LEFT_TELESCOPIC_ARM_MOTOR_ID, new CANBus("")),
-                            new DigitalInput(RobotMap.CAN.LEFT_TELESCOPIC_ARM_TOP_SWITCH_LIMIT_ID),
-                            new DigitalInput(RobotMap.CAN.LEFT_TELESCOPIC_ARM_BOTTOM_SWITCH_LIMIT_ID))
-            );
+            instance = new Climber(getRightArm(), getLeftArm());
+
         }
         return instance;
+    }
+
+    public static TelescopicArm getRightArm() {
+        if (rightArm == null) {
+            rightArm = new TelescopicArm("right arm", new TalonFXWrapper(RobotMap.CAN.RIGHT_TELESCOPIC_ARM_MOTOR_ID, new CANBus("")),
+                    new DigitalInput(RobotMap.CAN.RIGHT_TELESCOPIC_ARM_TOP_SWITCH_LIMIT_ID),
+                    new DigitalInput(RobotMap.CAN.RIGHT_TELESCOPIC_ARM_BOTTOM_SWITCH_LIMIT_ID));
+
+        }
+        return rightArm;
+    }
+
+    public static TelescopicArm getLeftArm() {
+        if (rightArm == null) {
+            leftArm = new TelescopicArm("left arm", new TalonFXWrapper(RobotMap.CAN.LEFT_TELESCOPIC_ARM_MOTOR_ID, new CANBus("")),
+                    new DigitalInput(RobotMap.CAN.LEFT_TELESCOPIC_ARM_TOP_SWITCH_LIMIT_ID),
+                    new DigitalInput(RobotMap.CAN.LEFT_TELESCOPIC_ARM_BOTTOM_SWITCH_LIMIT_ID));
+
+        }
+        return rightArm;
     }
 
     private Climber(TelescopicArm rightArm, TelescopicArm leftArm) {
@@ -53,7 +67,7 @@ public class Climber extends SubsystemBase {
         leftArm.stop();
     }
 
-    public boolean getSwitchLimit(switchLimits position) {
+    public static boolean getSwitchLimit(switchLimits position) {
         boolean isPressed;
         switch (position) {
             case LEFT_TOP -> isPressed = leftArm.getTopSwitchLimit();

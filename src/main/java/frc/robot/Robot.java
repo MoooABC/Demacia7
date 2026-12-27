@@ -17,7 +17,7 @@ public class Robot extends TimedRobot {
 
     public Robot() {
         namespace.publishCommand("climber up", new SetClimberUp(Climber.getInstance()));
-        namespace.publishCommand("climber down", new SetClimberDown(Climber.getInstance()));
+        namespace.publishCommand("climber down", new SetClimberDown());
     }
 
     @Override

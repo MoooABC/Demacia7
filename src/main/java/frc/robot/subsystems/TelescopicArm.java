@@ -3,6 +3,8 @@ package frc.robot.subsystems;
 import edu.wpi.first.wpilibj.DigitalInput;
 import spikeslib.commandbased.motored.MotoredSubsystem;
 import spikeslib.motors.TalonFXWrapper;
+import spikeslib.motors.unified.ControlType;
+import spikeslib.motors.unified.SetpointType;
 
 public class TelescopicArm extends MotoredSubsystem {
 
@@ -26,4 +28,6 @@ public class TelescopicArm extends MotoredSubsystem {
     public boolean getBottomSwitchLimit() {
         return bottomLimitSwitch.get();
     }
+
+    public double getVelocity() { return motor.get(SetpointType.VELOCITY);}
 }
